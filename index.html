@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Kishmish Birthday Reminder 🎉</title>
+<style>
+  body {
+    margin:0; height:100vh;
+    background:linear-gradient(45deg,#a18cd1,#fbc2eb,#fad0c4,#ffd1ff);
+    background-size:400% 400%;
+    animation:bgmove 10s infinite;
+    display:flex;flex-direction:column;justify-content:center;align-items:center;
+    font-family:'Comic Sans MS',cursive;
+    overflow:hidden;
+    text-align:center;
+  }
+  @keyframes bgmove {
+    0%{background-position:0 50%;}
+    50%{background-position:100% 50%;}
+    100%{background-position:0 50%;}
+  }
+  h1 {
+    font-size:3rem;
+    color:#fff;
+    text-shadow:0 0 10px #000;
+    animation:glow 2s infinite alternate;
+    margin-bottom:20px;
+  }
+  @keyframes glow {
+    from {text-shadow:0 0 20px #fff, 0 0 30px #fbc2eb;}
+    to {text-shadow:0 0 30px #fff, 0 0 50px #a18cd1;}
+  }
+  #countdown {
+    font-size:2rem;
+    color:#222;
+    background:rgba(255,255,255,0.7);
+    padding:15px 25px;
+    border-radius:20px;
+    margin-top:10px;
+  }
+  img {
+    width:150px;
+    margin-top:20px;
+    animation:bounce 2s infinite;
+  }
+  @keyframes bounce {
+    0%,100%{transform:translateY(0);}
+    50%{transform:translateY(-20px);}
+  }
+</style>
+</head>
+<body>
+  <h1>🎂 Kishmish’s Birthday Countdown 🎂</h1>
+  <div id="countdown">Loading...</div>
+  <img src="https://cdn.pixabay.com/photo/2014/12/21/23/28/cake-575111_1280.png" alt="Birthday Cake">
+
+<script>
+const now = new Date();
+const year = now.getFullYear();
+const month = now.getMonth();
+let target = new Date(year, month, 24, 0, 0, 0);
+if (now > target) {
+  target = new Date(year + 1, month, 24, 0, 0, 0);
+}
+function updateCountdown() {
+  const diff = target - new Date();
+  if (diff <= 0) {
+    document.getElementById('countdown').textContent = "🎉 It's Kishmish's Birthday Today! 🎉";
+    return;
+  }
+  const days = Math.floor(diff / (1000*60*60*24));
+  const hours = Math.floor((diff % (1000*60*60*24)) / (1000*60*60));
+  const minutes = Math.floor((diff % (1000*60*60)) / (1000*60));
+  const seconds = Math.floor((diff % (1000*60)) / 1000);
+  document.getElementById('countdown').textContent =
+    `${days}d ${hours}h ${minutes}m ${seconds}s left`;
+}
+updateCountdown();
+setInterval(updateCountdown, 1000);
+</script>
+</body>
+</html>
